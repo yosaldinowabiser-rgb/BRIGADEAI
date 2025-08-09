@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRIGADE AI</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712037.png" type="image/png"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap');
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(120deg, #141B2D 0%, #243B55 100%);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1a233a;
+            padding: 18px 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo img {
+            width: 48px;
+            margin-right: 15px;
+        }
+        .navbar .logo span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2em;
+            color: #61dafb;
+            letter-spacing: 2px;
+        }
+        .navbar nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 1.05em;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .navbar nav a:hover {
+            color: #61dafb;
+            text-shadow: 0 0 8px #61dafb88;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 30px 40px 30px;
+            animation: fadeIn 1.5s ease;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            color: #61dafb;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 12px #20204088;
+        }
+        .hero p {
+            font-size: 1.35em;
+            margin-bottom: 30px;
+            color: #e0eafd;
+        }
+        .hero .cta-btn {
+            background: linear-gradient(90deg, #61dafb 40%, #0fd850 100%);
+            color: #141B2D;
+            font-weight: bold;
+            padding: 16px 44px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.25em;
+            cursor: pointer;
+            box-shadow: 0 2px 20px #61dafb33;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .hero .cta-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 6px 30px #61dafb44;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 60px auto 30px auto;
+            max-width: 1100px;
+            gap: 32px;
+        }
+        .feature-card {
+            background: #232E47;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #0002;
+            padding: 36px 28px;
+            width: 320px;
+            text-align: center;
+            transition: transform 0.15s, box-shadow 0.15s;
+            animation: fadeUp 1.4s;
+        }
+        .feature-card:hover {
+            transform: translateY(-7px) scale(1.04);
+            box-shadow: 0 10px 40px #61dafb22;
+        }
+        .feature-card img {
+            width: 60px;
+            margin-bottom: 18px;
+        }
+        .feature-card h3 {
+            color: #61dafb;
+            margin-bottom: 12px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .feature-card p {
+            color: #e0eafd;
+            font-size: 1.07em;
+        }
+
+        .contact-section {
+            background: #1a233a;
+            padding: 50px 0 38px 0;
+        }
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.2em;
+            color: #61dafb;
+            margin-bottom: 18px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .contact-form {
+            max-width: 420px;
+            margin: 0 auto;
+            background: #232E47;
+            padding: 30px 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #0002;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            background: #2e3a5c;
+            color: #fff;
+        }
+        .contact-form textarea {
+            min-height: 70px;
+        }
+        .contact-form button {
+            background: #61dafb;
+            color: #141B2D;
+            font-weight: bold;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 1.07em;
+            transition: background 0.2s;
+        }
+        .contact-form button:hover {
+            background: #0fd850;
+        }
+        .footer {
+            text-align: center;
+            color: #99aabb;
+            font-size: 1em;
+            margin: 32px 0 10px 0;
+        }
+
+        @media (max-width: 900px) {
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .navbar nav {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 10px 10px;
+            }
+            .hero h1 {
+                font-size: 2.1em;
+            }
+            .feature-card {
+                width: 94vw;
+                padding: 28px 10px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(24px);}
+            to { opacity: 1; transform: none;}
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(38px);}
+            to { opacity: 1; transform: none;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712037.png" alt="BRIGADE AI Logo">
+            <span>BRIGADE AI</span>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Fitur</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <h1>BRIGADE AI</h1>
+        <p>Platform AI Terdepan untuk Solusi Cerdas Masa Depan.<br>
+        Temukan kemudahan membangun, mengembangkan, dan mengintegrasikan kecerdasan buatan dalam berbagai bidang.</p>
+        <button class="cta-btn" onclick="window.location='#contact'">Gabung Sekarang</button>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features" id="features">
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="AI Otomatis">
+            <h3>Automasi AI</h3>
+            <p>Automasi proses bisnis dan tugas harian secara cerdas dengan teknologi AI terbaru.</p>
+        </div>
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Analitik Data">
+            <h3>Analitik Data</h3>
+            <p>Mengolah dan memvisualisasikan data besar untuk pengambilan keputusan yang lebih akurat.</p>
+        </div>
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/5631/5631151.png" alt="Integrasi Mudah">
+            <h3>Integrasi Mudah</h3>
+            <p>Mudah diintegrasikan dengan aplikasi dan sistem yang telah ada menggunakan API modern.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section" id="contact">
+        <h2>Hubungi Kami</h2>
+        <form class="contact-form" onsubmit="showMessage(event)">
+            <label for="name">Nama</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 BRIGADE AI. All rights reserved.
+    </div>
+
+    <!-- Simple JS for Contact -->
+    <script>
+        function showMessage(e) {
+            e.preventDefault();
+            alert("Terima kasih atas pesan Anda!\nTim BRIGADE AI akan segera menghubungi Anda.");
+            document.querySelector('.contact-form').reset();
+        }
+    </script>
+</body>
+</html>
